@@ -9,6 +9,7 @@ class AccionEvento(StrEnum):
     REGISTRAR_ROL = "REGISTRAR_ROL"
     MODIFICAR_ROL = "MODIFICAR_ROL"
     ELIMINAR_ROL = "ELIMINAR_ROL"
+    INICIAR_SESION = "INICIAR_SESION"
 
 #cerrado
 class ResultadoEvento(StrEnum):
@@ -19,6 +20,10 @@ class ResultadoEvento(StrEnum):
 class MotivoEvento(StrEnum):
     ROL_CON_USUARIO_ASIGNADO = "ROL_CON_USUARIO_ASIGNADO"
     PERMISO_INSUFICIENTE = "PERMISO_INSUFICIENTE"
+    CREDENCIALES_INVALIDAS = "CREDENCIALES_INVALIDAS"
+    USUARIO_INACTIVO = "USUARIO_INACTIVO"
+    USUARIO_BLOQUEADO = "USUARIO_BLOQUEADO"
+    ROL_NO_AUTORIZADO = "ROL_NO_AUTORIZADO"
 
 #cerrado
 class OrigenEvento(StrEnum):
@@ -28,3 +33,4 @@ class OrigenEvento(StrEnum):
 #cerrada pero pendiente de ir agregando mas entidades
 class EntidadEvento(StrEnum):
     ROLES = "ROLES"
+    USUARIOS = "USUARIOS"

@@ -19,3 +19,15 @@ class PermisosNoEncontrados(Exception):
 
 class RolConUsuariosAsignados(Exception):
     pass
+
+class CredencialesInvalidasError(Exception):
+    pass
+
+class UsuarioInactivoError(Exception):
+    pass
+
+class UsuarioBloqueadoError(Exception):
+    pass
+
+class RolNoAutorizadoError(Exception):
+    pass

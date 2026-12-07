@@ -7,7 +7,7 @@ _Orden y estado de las features. Es la vista de "qué hay hecho, qué toca ahora
 _Features completadas, en orden de implementación._
 
 1. **[002 · Arquitectura hexagonal](../features/002-arquitectura-hexagonal/spec.md)** — Seguridad reorganizada e inventario preparado con dominio, aplicación, infraestructura y API.
-2. **NNN · <Nombre>** — <una línea de qué resuelve>.
+2. **[005 · Iniciar sesión (Administrador)](../features/005-iniciar-sesion/spec.md)** — Autenticación JWT web con bloqueo temporal y auditoría en bitácora.
 
 ## Siguiente 🔜
 

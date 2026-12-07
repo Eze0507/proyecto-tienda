@@ -31,6 +31,9 @@ class Usuario(AbstractUser):
     telefono = models.CharField(max_length=8, validators=[validar_solo_numeros], blank=True)
     debe_Cambiar_password = models.BooleanField(default=True)
     departamento_sigla = models.CharField(max_length=2, choices=sigla.choices)
+    inicio_ventana = models.DateTimeField(null=True, blank=True)
+    intentos_fallidos = models.IntegerField(default=0)
+    bloqueo_hasta = models.DateTimeField(null=True, blank=True)
     
     class Meta:
         db_table = "usuario"
