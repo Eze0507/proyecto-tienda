@@ -10,6 +10,7 @@ class AccionEvento(StrEnum):
     MODIFICAR_ROL = "MODIFICAR_ROL"
     ELIMINAR_ROL = "ELIMINAR_ROL"
     INICIAR_SESION = "INICIAR_SESION"
+    CERRAR_SESION = "CERRAR_SESION"
 
 #cerrado
 class ResultadoEvento(StrEnum):
@@ -24,6 +25,8 @@ class MotivoEvento(StrEnum):
     USUARIO_INACTIVO = "USUARIO_INACTIVO"
     USUARIO_BLOQUEADO = "USUARIO_BLOQUEADO"
     ROL_NO_AUTORIZADO = "ROL_NO_AUTORIZADO"
+    TOKEN_INVALIDO = "TOKEN_INVALIDO"
+    TOKEN_YA_REVOCADO = "TOKEN_YA_REVOCADO"
 
 #cerrado
 class OrigenEvento(StrEnum):

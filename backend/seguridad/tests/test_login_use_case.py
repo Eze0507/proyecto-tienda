@@ -86,7 +86,7 @@ class FakeTokenService(TokenServicePort):
             "refresh": f"refresh-{usuario.username}",
         }
 
-    def revocar_token(self, refresh_token: str) -> None:
+    def revocar_refresh_token(self, refresh_token: str, usuario_id: int) -> None:
         pass
 
 

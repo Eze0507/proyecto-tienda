@@ -11,5 +11,5 @@ class TokenServicePort(ABC):
         """Genera un par de tokens access/refresh para el usuario dado."""
 
     @abstractmethod
-    def revocar_token(self, refresh_token: str) -> None:
-        """Invalida el refresh token indicado."""
+    def revocar_refresh_token(self, refresh_token: str, usuario_id: int) -> None:
+        """Valida pertenencia al usuario y revoca el refresh token indicado."""

@@ -31,3 +31,9 @@ class UsuarioBloqueadoError(Exception):
 
 class RolNoAutorizadoError(Exception):
     pass
+
+class TokenInvalidoError(Exception):
+    pass
+
+class TokenYaRevocadoError(Exception):
+    pass
