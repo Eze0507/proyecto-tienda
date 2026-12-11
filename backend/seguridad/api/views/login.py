@@ -18,6 +18,7 @@ from seguridad.domain.exceptions import (
     RolNoAutorizadoError,
     UsuarioBloqueadoError,
     UsuarioInactivoError,
+    PermisoInsuficienteError,
 )
 from seguridad.infrastructure.repositories.auth import DjangoAuthRepository
 from seguridad.infrastructure.services.token_service import SimpleJWTTokenService
@@ -64,6 +65,7 @@ class LoginView(AuditoriaPermisoMixin, APIView):
             UsuarioInactivoError,
             UsuarioBloqueadoError,
             RolNoAutorizadoError,
+            PermisoInsuficienteError,
         ) as exc:
             raise PermissionDenied(str(exc)) from exc
 
