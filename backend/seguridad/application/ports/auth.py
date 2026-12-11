@@ -16,10 +16,6 @@ class AuthenticationRepositoryPort(ABC):
         """Verifica si la contraseña en texto plano coincide con el hash almacenado."""
 
     @abstractmethod
-    def es_administrador(self, usuario: Any) -> bool:
-        """Indica si el usuario posee el rol o privilegio de administrador."""
-
-    @abstractmethod
     def actualizar_estado_bloqueo(
         self,
         usuario: Any,

@@ -14,8 +14,10 @@ from seguridad.domain.exceptions import (
     RolNoAutorizadoError,
     UsuarioBloqueadoError,
     UsuarioInactivoError,
+    PermisoInsuficienteError
 )
 
+PERMISO_WEB_ADMIN = "seguridad.acceder_web_administrativa"
 
 @dataclass(frozen=True)
 class ResultadoInicioSesion:
@@ -81,6 +83,16 @@ class IniciarSesion:
             registro_id=registro_id,
             contexto=contexto,
         )
+    
+    @staticmethod
+    def _extraer_permisos(usuario) -> set[str]:
+        permisos = set()
+        for grupo in usuario.groups.all():
+            for p in grupo.permissions.all():
+                permisos.add(f"{p.content_type.app_label}.{p.codename}")
+        for p in usuario.user_permissions.all():
+            permisos.add(f"{p.content_type.app_label}.{p.codename}")
+        return permisos
 
     def _registrar_intento_fallido(
         self,
@@ -152,7 +164,7 @@ class IniciarSesion:
                 ),
             )
             raise CredencialesInvalidasError("Credenciales inválidas.")
-
+        
         registro_id = str(usuario.id)
         ctx_usuario = self._enriquecer_contexto(
             ctx_base, usuario_id=usuario.id, usuario_nombre=str(usuario)
@@ -165,17 +177,7 @@ class IniciarSesion:
                 registro_id=registro_id,
             )
             raise UsuarioInactivoError("El usuario se encuentra inactivo.")
-
-        if not self.auth_repository.es_administrador(usuario):
-            self._auditar_fallo(
-                motivo=MotivoEvento.ROL_NO_AUTORIZADO,
-                contexto=ctx_usuario,
-                registro_id=registro_id,
-            )
-            raise RolNoAutorizadoError(
-                "El usuario no tiene permisos de administrador para acceder."
-            )
-
+        
         ahora = self.clock()
         if usuario.bloqueo_hasta is not None and usuario.bloqueo_hasta > ahora:
             self._auditar_fallo(
@@ -186,13 +188,26 @@ class IniciarSesion:
             raise UsuarioBloqueadoError(
                 "La cuenta se encuentra bloqueada temporalmente. Intente más tarde."
             )
-
+        
         if not self.auth_repository.verificar_password(usuario, password):
             self._registrar_intento_fallido(
                 usuario,
                 ahora=ahora,
                 contexto=ctx_usuario,
                 registro_id=registro_id,
+            )
+            raise
+        
+        permiso = self._extraer_permisos(usuario)
+        
+        if PERMISO_WEB_ADMIN not in permiso and not usuario.is_superuser: 
+            self._auditar_fallo(
+                motivo=MotivoEvento.PERMISO_INSUFICIENTE,
+                contexto=ctx_usuario,
+                registro_id=registro_id,
+            )
+            raise PermisoInsuficienteError(
+                "No tienes el permiso para acceder a la web administrativa"
             )
 
         with self.transaccion.atomic():

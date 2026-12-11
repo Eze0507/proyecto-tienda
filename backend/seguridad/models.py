@@ -41,7 +41,8 @@ class Usuario(AbstractUser):
         verbose_name_plural = "usuarios"
         permissions = [
             ("change_user_status", "Puede activar o inactivar usuarios"),
-            ("reset_user_password", "Puede restablecer contraseñas de usuarios")
+            ("reset_user_password", "Puede restablecer contraseñas de usuarios"),
+            ("acceder_web_administrativa", "Puede acceder a la aplicación web administrativa"),
         ]
 
 class Sucursal(models.Model):

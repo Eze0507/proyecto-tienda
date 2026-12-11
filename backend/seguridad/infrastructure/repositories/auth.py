@@ -21,14 +21,6 @@ class DjangoAuthRepository(AuthenticationRepositoryPort):
     def verificar_password(self, usuario: Usuario, password: str) -> bool:
         return usuario.check_password(password)
 
-    def es_administrador(self, usuario: Usuario) -> bool:
-        if usuario.is_superuser:
-            return True
-        return any(
-            grupo.name.strip().lower() == "administrador"
-            for grupo in usuario.groups.all()
-        )
-
     def actualizar_estado_bloqueo(
         self,
         usuario: Usuario,

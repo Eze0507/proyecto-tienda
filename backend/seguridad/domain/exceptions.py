@@ -37,3 +37,6 @@ class TokenInvalidoError(Exception):
 
 class TokenYaRevocadoError(Exception):
     pass
+
+class PermisoInsuficienteError(Exception):
+    pass
